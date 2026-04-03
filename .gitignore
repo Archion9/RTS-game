@@ -22,10 +22,6 @@
 *.dylib
 *.dll
 
-# Fortran module files
-*.mod
-*.smod
-
 # Compiled Static libraries
 *.lai
 *.la
@@ -37,5 +33,8 @@
 *.out
 *.app
 
-# debug information files
+# Debug information files
 *.dwo
+
+# Build folder
+build\*
