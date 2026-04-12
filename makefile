@@ -7,7 +7,7 @@
 
 # = is recursive, := the imperative way
 CXX := g++
-CXXFLAGS := -Wall -Wextra -fno-rtti -std=c++17 # Compiler flags
+CXXFLAGS := -Wall -Wextra -Wno-missing-field-initializers -fno-rtti -std=c++17 # Compiler flags
 CPPFLAGS := -I./raylib/src/ # Includes
 LDFLAGS := -L./raylib/src/ # Library path
 
