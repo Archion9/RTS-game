@@ -32,19 +32,22 @@ endif
 # Default rule
 all: $(TARGET) run
 
-$(TARGET): $(OBJECTS)
+$(TARGET): $(OBJECTS) 
 	$(CXX) $(CXXFLAGS) $^ $(LDFLAGS) $(LDLIBS) -o $(TARGET)
 
 # Pattern rule to compile .cpp files to .o files
 # I don't need Linker flags yet
 %.o : %.cpp
 	$(CXX) -c $(CXXFLAGS) $(CPPFLAGS) $< -o $@ 
-	@cd raylib-src/src/ && make clean && make
+	
 
+raylib:
+	@cd raylib/src/ && make clean && make
+	
 run: $(TARGET)
 	$(TARGET)
 
-.PHONY: clean
+.PHONY: clean raylib
 
 clean:
 ifeq ($(OS), Windows_NT)
