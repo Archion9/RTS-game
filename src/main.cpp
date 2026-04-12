@@ -1,5 +1,5 @@
 #include <raylib.h>
-
+#include "tools/AStar/AStar.hpp"
 #include "map_info.hpp"
 
 #define WINDOW_WIDTH 800
@@ -30,8 +30,19 @@ int main(){
     camera.rotation = 0.0f;
     
     MapSize mapSize= MapSize::LARGE;
-    
 
+
+    AStar::PathFinder pathFinder;
+    pathFinder.SetWorldSize({mapSize, mapSize});
+    for (int i = 0; i < 7; i++)
+    {
+        pathFinder.AddCollision({6, i});
+    }
+    
+    auto path = pathFinder.FindPath({0,0}, {24, 3});
+
+    
+    SetTraceLogLevel(LOG_NONE);
     InitWindow(WINDOW_WIDTH, WINDOW_HEIGHT, "RTS Game");
     SetTargetFPS(60);
 
@@ -66,6 +77,17 @@ int main(){
         ClearBackground(WHITE);
         BeginMode2D(camera);
         
+        
+        
+        for (auto wall : pathFinder.GetWalls())
+        {
+            DrawRectangle(wall.x * 20, wall.y * 20, 20 ,20, YELLOW);
+        }
+        
+        for (auto p : path)
+        {
+            DrawRectangle(p.x * 20, p.y * 20, 20, 20, PURPLE);
+        }
         
         int DrawCount = DrawGrid2D(mapSize, mapSize, 20, camera, (Vector2){WINDOW_WIDTH, WINDOW_HEIGHT});
         
