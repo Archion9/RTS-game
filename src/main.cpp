@@ -1,4 +1,5 @@
 #include <raylib.h>
+#include <iostream>
 #include "tools/AStar/AStar.hpp"
 #include "map_info.hpp"
 
@@ -33,16 +34,17 @@ int main(){
 
 
     AStar::PathFinder pathFinder;
-    pathFinder.SetWorldSize({mapSize, mapSize});
+    pathFinder.SetWorldSize({(int)mapSize, (int)mapSize});
     for (int i = 0; i < 7; i++)
     {
         pathFinder.AddCollision({6, i});
     }
+     pathFinder.AddCollision({5, 7});
+     pathFinder.AddCollision({6, 7});
     
     auto path = pathFinder.FindPath({0,0}, {24, 3});
-
     
-    SetTraceLogLevel(LOG_NONE);
+    //SetTraceLogLevel(LOG_NONE);
     InitWindow(WINDOW_WIDTH, WINDOW_HEIGHT, "RTS Game");
     SetTargetFPS(60);
 
@@ -81,18 +83,54 @@ int main(){
         
         for (auto wall : pathFinder.GetWalls())
         {
-            DrawRectangle(wall.x * 20, wall.y * 20, 20 ,20, YELLOW);
+            DrawRectangle(wall.x * TILE_SIZE, wall.y * TILE_SIZE, TILE_SIZE ,TILE_SIZE, YELLOW);
+        }
+        for (auto const& p : pathFinder.debugOpenSet)
+        {
+            DrawRectangle(
+                p.x * TILE_SIZE,
+                p.y * TILE_SIZE,
+                TILE_SIZE,
+                TILE_SIZE,
+                BLUE
+            );
         }
         
-        for (auto p : path)
+
+        for (auto const& p : pathFinder.debugClosedSet)
         {
-            DrawRectangle(p.x * 20, p.y * 20, 20, 20, PURPLE);
+            DrawRectangle(
+                p.x * TILE_SIZE,
+                p.y * TILE_SIZE,
+                TILE_SIZE,
+                TILE_SIZE,
+                GRAY
+            );
         }
+        for (size_t i = 0; i < path.size(); i++)
+        {
+            if(i == path.size() - 1){
+                 DrawRectangle(path[i].x * TILE_SIZE, path[i].y * TILE_SIZE, TILE_SIZE, TILE_SIZE, GREEN);
+            }else if(i == 0){
+                 DrawRectangle(path[i].x * TILE_SIZE, path[i].y * TILE_SIZE, TILE_SIZE, TILE_SIZE, ORANGE);
+            }else{
+                 DrawRectangle(path[i].x * TILE_SIZE, path[i].y * TILE_SIZE, TILE_SIZE, TILE_SIZE, PURPLE);
+            }
+        }
+        
+        // for (auto p : path)
+        // {
+        //     if(p == *path.end()){
+        //         DrawRectangle(p.x * TILE_SIZE, p.y * TILE_SIZE, TILE_SIZE, TILE_SIZE, RED);
+        //     }else{
+        //         DrawRectangle(p.x * TILE_SIZE, p.y * TILE_SIZE, TILE_SIZE, TILE_SIZE, PURPLE);
+        //     }
+        // }
         
         int DrawCount = DrawGrid2D(mapSize, mapSize, 20, camera, (Vector2){WINDOW_WIDTH, WINDOW_HEIGHT});
         
         EndMode2D();
-        DrawText(TextFormat("Lines drawed count: %d", DrawCount), 20, 20, 20, BLUE);
+        DrawText(TextFormat("Lines drawn count: %d", DrawCount), 20, 20, 20, BLUE);
         DrawFPS(20,50);
 
         // Vector2 textSize = MeasureTextEx(GetFontDefault(), "Hello World!", 20, 1);
