@@ -41,6 +41,7 @@ CoordinateList PathFinder::FindPath(Vec2i source, Vec2i target){
         
         openSet.erase(currentPoint);
         closedSet.push_back(currentNode);
+        debugClosedSet.push_back(currentNode->position);
 
         // Check if its ended
         if (currentNode->position == target)
@@ -66,6 +67,7 @@ CoordinateList PathFinder::FindPath(Vec2i source, Vec2i target){
                 successor->gCost = newGCost;
                 successor->hCost = heuristic(successor->position, target);
                 openSet.push_back(successor);
+                debugOpenSet.push_back(successor->position);
             }
             else if (newGCost < successor->gCost) {
                 successor->parent = currentNode;
@@ -80,6 +82,8 @@ CoordinateList PathFinder::FindPath(Vec2i source, Vec2i target){
         path.push_back(currentNode->position);
         currentNode = currentNode->parent;
     }
+    
+    //std::reverse(path.begin(), path.end());
 
     cleanNodes(openSet);
     cleanNodes(closedSet);
