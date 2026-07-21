@@ -7,16 +7,27 @@
 
 namespace AStar
 {
-    
+   
     struct Vec2i{
         int x;
         int y;
-        bool operator==(const Vec2i& position) const {
-            return this->x == position.x && this->y == position.y;
+
+        Vec2i() = default;
+        Vec2i(int x, int y) {
+            this->x = x;
+            this->y = y;
         }
-        void operator=(const Vec2i& position) {
+        Vec2i(const Vec2i& other) {
+            this->x = other.x;
+            this->y = other.y;
+        }
+        Vec2i& operator=(const Vec2i& position) {
             this->x = position.x;
             this->y = position.y;
+            return *this;
+        }
+        bool operator==(const Vec2i& position) const {
+            return this->x == position.x && this->y == position.y;
         }
     };
 
@@ -49,13 +60,15 @@ namespace AStar
         CoordinateList directions, walls;
         // Giving default mode so it won't cause accidents
         HeuristicMode heuristic;
-
+        
         private:
-            bool detectCollision(Vec2i);
-            void cleanNodes(NodeSet& nodeSet);
-            Node* findNodeOnList(NodeSet& set, Vec2i position);
-
+        bool detectCollision(Vec2i);
+        void cleanNodes(NodeSet& nodeSet);
+        Node* findNodeOnList(NodeSet& set, Vec2i position);
+        
         public:
+            CoordinateList debugOpenSet;
+            CoordinateList debugClosedSet;
             PathFinder();
             void AddCollision(Vec2i position);
             void SetHeuristicMode(HeuristicMode heuristic);
