@@ -1,0 +1,20 @@
+Játék neve: Benevolence 
+
+A Benevolence egy középkori valós idejű stratégiai játék lesz, ahol a cél felépíteni egy saját bázist, összegyűjteni a szükséges nyersanyagokat, kiképezni katonákat, majd elpusztítani az ellenfél fő bázisát. Közben az ellenfél is építkezik, katonákat gyárt és próbálja megszerezni a győzelmet
+
+A játékban van egy alapépület, ami a bázis lesz. Barakk, ahol a katonákat képezzük ki és kis házak, amivel több katonát lehet készíteni. Őrtorony, ami megvédi a bázist.
+
+Mi lesz a játékban:
+
+- A játékban útkereső rendszer működik, ahol egy pontból a másikba az A* algoritmus segítségével útvonalat keres a térképen és annak segítségével mennek a katonák.
+- A játékos különböző katonákat irányíthat, mozgathat és harcba küldhet az ellenfelek ellen. Háromféle katonatípus lesz elérhető: közelharci gyalogosok, távolsági nyilasok, lovas harcosok.
+- Egy bot ellenféllel fog a játékos harcolni, amely önállóan irányítja a bázisát, a katonáit és a rendelkezésre álló készletét. 
+- A játékban van egy alapépület, ami a bázis lesz. Barakk, ahol a katonákat képezzük ki és kis házak, amivel több katonát lehet készíteni. Őrtorony, ami megvédi a bázist.
+- Az alkalmazás Windows rendszeren fog futni.
+- Lesz egy mini térkép, ahol látható lesz a pálya és az épületek a katonákkal együtt.
+- Lesz animáció rendszer, ami leginkább a katonákat érinti. Az alap animációk a következőek lesznek: mozgás, támadás és álló helyzet.
+- Lesz pályaszerkesztő, amivel a környezetet hozhatjuk létre, és bázisokat, illetve kezdő katonákat helyezhetünk el.
+- Hús, fa készlettel fog a játékos dolgozni és hússal katonákat lehet kiképezni, a fából épületeket lehet építeni.
+- Beállítások: Zene csúszka beállítása (0-100), Hang csúszka beállítása (0-100)
+
+A programot C++ nyelven, a Raylib könyvtár segítségével fogom elkészíteni.
