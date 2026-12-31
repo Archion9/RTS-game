@@ -37,7 +37,7 @@
 *.dwo
 
 # Build folder
-build\*
+build/*
 
-#vscode settings file
-.vscode\
+#vscode settings file 
+.vscode/
