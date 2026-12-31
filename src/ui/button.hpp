@@ -7,7 +7,7 @@
 class Button final 
 {
 private:
-    Rectangle box{};
+    Rectangle box;
     Texture2D texture;
 
     size_t fontSize;
@@ -19,14 +19,14 @@ public:
 
     ~Button();
 
-    Button(const Button&) = delete;
-    Button&operator=(const Button&) = delete;
+    Button(const Button&) = delete; // Button cannot be copied
+    Button& operator=(const Button&) = delete; // Button cannot be assigned to other Button
 
 
     void SetTexture(const Image& image);
     void SetTexture(const Texture2D& texture);
     void Draw() const;
-    virtual void OnClick();
+    virtual void OnClick() = 0;
 };
 
 #endif
